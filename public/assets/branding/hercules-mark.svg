@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 400" width="400" height="400">
+  <defs>
+    <linearGradient id="leftBlock" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" style="stop-color:#1B3A6B"/>
+      <stop offset="100%" style="stop-color:#0D2247"/>
+    </linearGradient>
+    <linearGradient id="rightBlock" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" style="stop-color:#2E5FA3"/>
+      <stop offset="100%" style="stop-color:#1B3A6B"/>
+    </linearGradient>
+    <linearGradient id="bridge" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" style="stop-color:#F5C842"/>
+      <stop offset="100%" style="stop-color:#D4A017"/>
+    </linearGradient>
+  </defs>
+
+  <!-- LEFT PILLAR — tall rectangle, navy, rounded top and bottom -->
+  <rect x="88" y="90" width="88" height="220" rx="12" fill="url(#leftBlock)"/>
+
+  <!-- RIGHT PILLAR — same, slightly lighter navy -->
+  <rect x="224" y="90" width="88" height="220" rx="12" fill="url(#rightBlock)"/>
+
+  <!-- BRIDGE — the crossbar, gold, connects the two pillars -->
+  <!-- Sits perfectly centered vertically -->
+  <rect x="88" y="178" width="224" height="44" rx="8" fill="url(#bridge)"/>
+
+  <!-- Where the gold bridge overlaps the pillars, knock it back slightly
+       so the pillars feel like they are IN FRONT — depth illusion -->
+  <!-- Left overlap mask — same colour as left pillar -->
+  <rect x="88" y="178" width="88" height="44" rx="0" fill="url(#leftBlock)" opacity="0.35"/>
+  <rect x="224" y="178" width="88" height="44" rx="0" fill="url(#rightBlock)" opacity="0.35"/>
+
+  <!-- Tiny gold dot — bottom center, like a period, grounds the mark -->
+  <circle cx="200" cy="334" r="6" fill="#F5C842"/>
+
+</svg>

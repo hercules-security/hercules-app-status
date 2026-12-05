@@ -1,0 +1,332 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --background: 0 0% 100%;
+    --foreground: 220 40% 10%;
+
+    --card: 0 0% 100%;
+    --card-foreground: 220 40% 10%;
+
+    --popover: 0 0% 100%;
+    --popover-foreground: 220 40% 10%;
+
+    --primary: 220 55% 30%;
+    --primary-foreground: 0 0% 100%;
+
+    --secondary: 220 20% 96%;
+    --secondary-foreground: 220 40% 10%;
+
+    --muted: 220 20% 96%;
+    --muted-foreground: 220 10% 42%;
+
+    --accent: 220 20% 94%;
+    --accent-foreground: 220 40% 10%;
+
+    --destructive: 345 72% 51%;
+    --destructive-foreground: 0 0% 100%;
+
+    --success: 160 84% 33%;
+    --success-foreground: 0 0% 100%;
+
+    --warning: 38 92% 45%;
+    --warning-foreground: 0 0% 100%;
+
+    --info: 199 89% 42%;
+    --info-foreground: 0 0% 100%;
+
+    --border: 220 16% 88%;
+    --input: 220 16% 88%;
+    --ring: 220 55% 30%;
+
+    --radius: 0.375rem;
+  }
+
+  .dark {
+    --background: 220 34% 5%;
+    --scene-line: 44 80% 55%;
+    --hatch: 220 15% 18%;
+    --scene-grid: 220 15% 11%;
+    --foreground: 210 20% 92%;
+
+    --card: 220 28% 8%;
+    --card-foreground: 210 20% 92%;
+
+    --popover: 220 28% 8%;
+    --popover-foreground: 210 20% 92%;
+
+    --primary: 44 91% 58%;
+    --primary-foreground: 220 60% 7%;
+
+    --secondary: 220 24% 12%;
+    --secondary-foreground: 210 20% 92%;
+
+    --muted: 220 24% 12%;
+    --muted-foreground: 215 15% 64%;
+
+    --accent: 220 24% 15%;
+    --accent-foreground: 210 20% 92%;
+
+    --destructive: 0 72% 55%;
+    --destructive-foreground: 0 0% 100%;
+
+    --success: 160 84% 39%;
+    --success-foreground: 0 0% 100%;
+
+    --warning: 38 100% 55%;
+    --warning-foreground: 0 0% 100%;
+
+    --info: 199 89% 55%;
+    --info-foreground: 0 0% 100%;
+
+    --border: 220 18% 19%;
+    --input: 220 18% 19%;
+    --ring: 44 91% 58%;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  html {
+    background-color: hsl(var(--background));
+    scroll-behavior: smooth;
+    scroll-padding-top: 95px;
+  }
+
+  html.dark {
+    background-color: hsl(var(--background));
+  }
+
+  body {
+    @apply bg-background text-foreground antialiased;
+    font-family: "Geist", -apple-system, BlinkMacSystemFont, system-ui, sans-serif;
+    font-size: 14px;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4,
+  h5,
+  h6 {
+    @apply font-medium;
+    letter-spacing: 0;
+  }
+
+  ::selection {
+    background: hsl(var(--primary) / 0.28);
+  }
+}
+
+@layer components {
+  .site-container {
+    width: min(1200px, calc(100% - 64px));
+    margin-inline: auto;
+  }
+
+  .section-space {
+    padding-block: 96px;
+  }
+
+  .section-title {
+    font-size: 36px;
+    line-height: 1.2;
+    font-weight: 500;
+  }
+
+  .hero-title {
+    font-size: 48px;
+    line-height: 1.12;
+    font-weight: 500;
+  }
+
+  .hero-section {
+    min-height: 660px;
+  }
+
+  .hero-scene {
+    left: 40%;
+  }
+
+  .hero-geometry {
+    width: 670px;
+    height: 570px;
+    right: -25px;
+    top: 94px;
+  }
+
+  .scene-grid {
+    background-image: linear-gradient(hsl(var(--scene-grid)) 1px, transparent 1px),
+      linear-gradient(90deg, hsl(var(--scene-grid)) 1px, transparent 1px);
+    background-size: 80px 80px;
+    mask-image: linear-gradient(90deg, transparent, black);
+  }
+
+  .hatch-band {
+    background-image: repeating-linear-gradient(
+      -45deg,
+      hsl(var(--hatch) / 0.25) 0px,
+      hsl(var(--hatch) / 0.25) 1px,
+      transparent 1px,
+      transparent 8px
+    );
+  }
+
+  .abstract-grid {
+    background-image: linear-gradient(hsl(var(--border) / 0.4) 1px, transparent 1px),
+      linear-gradient(90deg, hsl(var(--border) / 0.4) 1px, transparent 1px);
+    background-size: 48px 48px;
+    mask-image: radial-gradient(ellipse, black, transparent 75%);
+  }
+
+  .product-visual {
+    background: hsl(var(--card));
+  }
+
+  .hero-visual-frame {
+    position: relative;
+    overflow: hidden;
+    border: 1px solid hsl(var(--border));
+    border-radius: 8px;
+    background: hsl(var(--card));
+    box-shadow:
+      0 32px 90px -34px hsl(var(--primary) / 0.28),
+      0 24px 60px -30px rgb(0 0 0 / 0.9);
+  }
+
+  .hero-visual-frame::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: 1;
+    pointer-events: none;
+    background: linear-gradient(135deg, hsl(var(--primary) / 0.08), transparent 38%);
+  }
+
+  .scan-line {
+    position: absolute;
+    inset-inline: 0;
+    top: 0;
+    z-index: 2;
+    height: 1px;
+    background: linear-gradient(90deg, transparent, hsl(var(--primary) / 0.7), transparent);
+    pointer-events: none;
+  }
+
+  .architecture-shell {
+    background:
+      linear-gradient(180deg, hsl(var(--card) / 0.92), hsl(var(--background) / 0.96)),
+      radial-gradient(circle at 80% 0%, hsl(var(--primary) / 0.08), transparent 45%);
+  }
+
+  .architecture-node {
+    border: 1px solid hsl(var(--border));
+    border-radius: 6px;
+    background: hsl(var(--background) / 0.72);
+  }
+
+  .capability-card {
+    transition:
+      border-color 180ms ease,
+      background-color 180ms ease,
+      transform 180ms ease;
+  }
+
+  .capability-card:hover {
+    border-color: hsl(var(--primary) / 0.45);
+    background: hsl(var(--card));
+    transform: translateY(-2px);
+  }
+
+  .skip-link {
+    position: fixed;
+    top: -100px;
+    left: 20px;
+    z-index: 100;
+    background: hsl(var(--foreground));
+    color: hsl(var(--background));
+    padding: 12px 20px;
+  }
+
+  .skip-link:focus {
+    top: 12px;
+  }
+}
+
+@media (min-width: 1500px) {
+  .hero-geometry {
+    right: max(0px, calc((100vw - 1400px) / 2));
+  }
+}
+
+@media (max-width: 1023px) {
+  .hero-geometry {
+    right: -330px;
+    opacity: 0.18;
+  }
+
+  .hero-scene {
+    left: 50%;
+  }
+}
+
+@media (max-width: 639px) {
+  .hero-geometry {
+    display: none;
+  }
+}
+
+@media (max-width: 767px) {
+  .site-container {
+    width: calc(100% - 40px);
+  }
+
+  .section-space {
+    padding-block: 64px;
+  }
+
+  .section-title {
+    font-size: 30px;
+  }
+
+  .hero-title {
+    font-size: 36px;
+  }
+
+  .hero-section {
+    min-height: auto;
+  }
+
+  .hero-scene {
+    left: 35%;
+    opacity: 0.4;
+  }
+
+  .hero-geometry {
+    width: 480px;
+    height: 470px;
+    right: -330px;
+    top: 84px;
+    opacity: 0.16;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
+}
