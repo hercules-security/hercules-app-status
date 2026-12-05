@@ -2,10 +2,20 @@ export const siteConfig = {
   name: "Hercules Suite",
   contactEmail: "support@herculessuite.io",
   linkedInUrl: "https://www.linkedin.com/company/herculessuite",
+  phantomUrl: "https://phantom.herculessuite.io",
   assets: {
     logoMark: "/assets/branding/hercules-mark.svg",
     heroVisual: "/assets/product/hercules-dashboard.png",
   },
+} as const;
+
+export const founder = {
+  name: "Odunayo Alo",
+  displayName: "ODUNAYO ALO.",
+  credentials: "CRTO | CPTS | CRTA | Others",
+  credentialsList: ["CRTO", "CPTS", "CRTA", "Others"],
+  title: "Founder, Hercules Suite",
+  image: "/assets/about/odunayo-alo.jpg",
 } as const;
 
 export function demoRequestHref(email: string = siteConfig.contactEmail) {
@@ -38,5 +48,9 @@ export const navigation = [
   { label: "Platform", id: "platform" },
   { label: "Capabilities", id: "capabilities" },
   { label: "Why Hercules", id: "why-hercules" },
-  { label: "About", id: "about" },
 ] as const;
+
+export const aboutNavigation = {
+  label: "About",
+  path: "/about",
+} as const;

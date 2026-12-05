@@ -1,72 +1,28 @@
-import { useState, type ReactNode } from "react";
 import {
   Activity,
   ArrowRight,
   ArrowUpRight,
   BarChart3,
-  Building2,
   Check,
   Database,
   FileCheck2,
   GraduationCap,
   Headphones,
-  Layers3,
-  Linkedin,
   LockKeyhole,
   Mail,
-  Menu,
   Send,
   Server,
   Settings2,
-  ShieldCheck,
   UserCheck,
-  X,
 } from "lucide-react";
 
+import { CtaButton } from "@/components/CtaButton";
 import { DeploymentComparison } from "@/components/DeploymentComparison";
 import { DeploymentDiagram } from "@/components/DeploymentDiagram";
-import { HerculesBrand } from "@/components/HerculesBrand";
+import { Eyebrow } from "@/components/Eyebrow";
 import { ProductVisual } from "@/components/ProductVisual";
 import { Button } from "@/components/ui/button";
-import {
-  contactHref,
-  demoRequestHref,
-  navigation,
-  siteConfig,
-} from "@/lib/site-config";
-
-function CtaButton({
-  outline = false,
-  children = "Request a Demo",
-  href = demoRequestHref(),
-}: {
-  outline?: boolean;
-  children?: ReactNode;
-  href?: string;
-}) {
-  return (
-    <Button
-      asChild
-      variant={outline ? "outline" : "default"}
-      className="group h-11 rounded-sm px-5 text-[13px]"
-    >
-      <a href={href}>
-        {children}
-        <ArrowUpRight className="transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5" />
-      </a>
-    </Button>
-  );
-}
-
-function Eyebrow({ number, children }: { number: string; children: ReactNode }) {
-  return (
-    <p className="mb-6 flex items-center gap-3 text-[11px] font-mono uppercase text-muted-foreground">
-      <span className="text-primary">{number}</span>
-      <span className="h-px w-6 bg-border" />
-      {children}
-    </p>
-  );
-}
+import { contactHref, demoRequestHref, siteConfig } from "@/lib/site-config";
 
 const workflow = [
   {
@@ -211,78 +167,9 @@ const audiences = [
 ];
 
 export default function Landing() {
-  const [menuOpen, setMenuOpen] = useState(false);
-
   return (
-    <div className="min-h-screen bg-background text-foreground">
-      <a className="skip-link" href="#overview">
-        Skip to content
-      </a>
-
-      <header className="fixed inset-x-0 top-0 z-50 border-b border-border bg-background/95 backdrop-blur-md">
-        <div className="site-container flex h-[72px] items-center justify-between gap-4">
-          <a href="#overview" aria-label="Hercules Suite home">
-            <HerculesBrand />
-          </a>
-
-          <nav aria-label="Main navigation" className="hidden items-center gap-6 lg:flex">
-            {navigation.map((item) => (
-              <Button
-                key={item.id}
-                variant="link"
-                asChild
-                className="h-auto p-0 text-[12px] font-normal text-muted-foreground hover:text-foreground hover:no-underline"
-              >
-                <a href={`#${item.id}`}>{item.label}</a>
-              </Button>
-            ))}
-          </nav>
-
-          <div className="flex items-center gap-2">
-            <div className="hidden sm:block">
-              <CtaButton outline />
-            </div>
-            <Button
-              className="lg:hidden"
-              variant="ghost"
-              size="icon"
-              aria-label={menuOpen ? "Close navigation" : "Open navigation"}
-              aria-expanded={menuOpen}
-              aria-controls="mobile-navigation"
-              onClick={() => setMenuOpen(!menuOpen)}
-            >
-              {menuOpen ? <X /> : <Menu />}
-            </Button>
-          </div>
-        </div>
-
-        {menuOpen && (
-          <nav
-            id="mobile-navigation"
-            aria-label="Mobile navigation"
-            className="site-container flex flex-col gap-1 border-t border-border py-4 lg:hidden"
-          >
-            {navigation.map((item) => (
-              <Button
-                key={item.id}
-                asChild
-                variant="ghost"
-                className="justify-start"
-                onClick={() => setMenuOpen(false)}
-              >
-                <a href={`#${item.id}`}>{item.label}</a>
-              </Button>
-            ))}
-
-            <div className="mt-3" onClick={() => setMenuOpen(false)}>
-              <CtaButton />
-            </div>
-          </nav>
-        )}
-      </header>
-
-      <main>
-        <section id="overview" className="hero-section relative overflow-hidden pt-[72px]">
+    <main id="main-content">
+      <section id="overview" className="hero-section relative overflow-hidden pt-[72px]">
           <div className="hero-scene absolute inset-0" aria-hidden="true">
             <div className="scene-grid absolute inset-0" />
             <div className="hero-geometry absolute animate-soft-float">
@@ -598,78 +485,6 @@ export default function Landing() {
           </div>
         </section>
 
-        <section id="about" className="section-space border-b border-border">
-          <div className="site-container">
-            <Eyebrow number="05">About Hercules Suite</Eyebrow>
-            <div className="grid items-start gap-10 md:grid-cols-2 md:gap-20">
-              <div>
-                <div className="mb-8 flex items-center gap-3">
-                  <img
-                    src={siteConfig.assets.logoMark}
-                    alt=""
-                    width={40}
-                    height={46}
-                    className="h-12 w-10 object-contain"
-                  />
-                  <div>
-                    <p className="text-[16px] font-semibold uppercase tracking-[0.08em]">
-                      Hercules <span className="text-primary">Suite</span>
-                    </p>
-                    <p className="mt-1 text-[10px] uppercase tracking-[0.16em] text-muted-foreground">
-                      Cybersecurity products &amp; expertise
-                    </p>
-                  </div>
-                </div>
-                <h2 className="section-title">Built by Hercules Suite.</h2>
-              </div>
-
-              <div>
-                <p className="text-[14px] leading-[1.85] text-muted-foreground">
-                  Hercules Suite is a cybersecurity company that develops security products
-                  and provides expertise to organisations and security professionals. Its
-                  work spans defensive and offensive security domains, with a focus on
-                  practical tools and specialist support.
-                </p>
-                <p className="mt-5 text-[14px] leading-[1.85] text-muted-foreground">
-                  The phishing simulation and security awareness platform is one part of
-                  the company&apos;s broader security portfolio. Hercules Suite Limited is
-                  registered in Nigeria and works with organisations that need capable
-                  security tooling and informed implementation.
-                </p>
-
-                <div className="mt-8 grid gap-4 sm:grid-cols-3">
-                  {[
-                    { icon: Building2, label: "Registered in Nigeria" },
-                    { icon: Layers3, label: "Defensive & offensive domains" },
-                    { icon: ShieldCheck, label: "Customer-deployed delivery" },
-                  ].map((item) => {
-                    const Icon = item.icon;
-                    return (
-                      <div key={item.label} className="border-t border-border pt-4">
-                        <Icon className="h-4 w-4 text-primary" strokeWidth={1.5} />
-                        <p className="mt-3 text-[11px] leading-[1.6] text-muted-foreground">
-                          {item.label}
-                        </p>
-                      </div>
-                    );
-                  })}
-                </div>
-
-                <Button
-                  asChild
-                  variant="link"
-                  className="mt-7 h-auto p-0 text-[13px] text-foreground"
-                >
-                  <a href={siteConfig.linkedInUrl} target="_blank" rel="noreferrer">
-                    Connect with Hercules Suite on LinkedIn
-                    <ArrowUpRight className="h-3.5 w-3.5" />
-                  </a>
-                </Button>
-              </div>
-            </div>
-          </div>
-        </section>
-
         <section id="contact" className="section-space relative overflow-hidden hatch-band">
           <div className="site-container relative text-center">
             <p className="mb-6 font-mono text-[11px] uppercase text-primary">
@@ -703,71 +518,6 @@ export default function Landing() {
             </p>
           </div>
         </section>
-      </main>
-
-      <footer className="border-t border-border">
-        <div className="site-container py-10">
-          <div className="flex flex-col justify-between gap-8 md:flex-row">
-            <div className="max-w-[300px]">
-              <a href="#overview" aria-label="Hercules Suite home">
-                <HerculesBrand />
-              </a>
-              <p className="mt-4 text-[11px] leading-[1.8] text-muted-foreground">
-                Customer-deployed phishing simulation and security awareness software,
-                with implementation expertise and support.
-              </p>
-            </div>
-
-            <nav
-              aria-label="Footer navigation"
-              className="flex flex-wrap gap-x-6 gap-y-3 text-[12px] text-muted-foreground"
-            >
-              {navigation.map((item) => (
-                <Button
-                  key={item.id}
-                  asChild
-                  variant="link"
-                  className="h-auto p-0 text-[12px] font-normal text-muted-foreground"
-                >
-                  <a href={`#${item.id}`}>{item.label}</a>
-                </Button>
-              ))}
-              <Button
-                asChild
-                variant="link"
-                className="h-auto p-0 text-[12px] font-normal text-muted-foreground"
-              >
-                <a href={contactHref()}>Contact</a>
-              </Button>
-            </nav>
-          </div>
-
-          <div className="mt-8 flex flex-col justify-between gap-4 border-t border-border pt-6 text-[11px] text-muted-foreground sm:flex-row sm:items-center">
-            <span>
-              © {new Date().getFullYear()} Hercules Suite Limited · CAC 9402599. All
-              rights reserved.
-            </span>
-            <div className="flex flex-wrap items-center gap-5">
-              <a
-                href={`mailto:${siteConfig.contactEmail}`}
-                className="flex items-center gap-2 transition-colors hover:text-foreground"
-              >
-                <Mail className="h-3.5 w-3.5" />
-                {siteConfig.contactEmail}
-              </a>
-              <a
-                href={siteConfig.linkedInUrl}
-                target="_blank"
-                rel="noreferrer"
-                className="flex items-center gap-2 transition-colors hover:text-foreground"
-              >
-                <Linkedin className="h-3.5 w-3.5" />
-                LinkedIn
-              </a>
-            </div>
-          </div>
-        </div>
-      </footer>
-    </div>
+    </main>
   );
 }
