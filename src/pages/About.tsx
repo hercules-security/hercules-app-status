@@ -3,9 +3,7 @@ import { Link } from "react-router-dom";
 import {
   ArrowLeft,
   ArrowUpRight,
-  Building2,
   Check,
-  Crosshair,
   Layers3,
   ShieldCheck,
 } from "lucide-react";
@@ -16,7 +14,6 @@ import { Button } from "@/components/ui/button";
 import { contactHref, founder, siteConfig } from "@/lib/site-config";
 
 const companyFacts = [
-  { icon: Building2, label: "Registered in Nigeria" },
   { icon: Layers3, label: "Defensive & offensive domains" },
   { icon: ShieldCheck, label: "Customer-deployed delivery" },
 ];
@@ -142,7 +139,7 @@ export default function About() {
             </div>
           </div>
 
-          <div className="mt-12 grid gap-4 sm:grid-cols-3">
+          <div className="mt-12 grid gap-4 sm:grid-cols-2">
             {companyFacts.map((fact) => {
               const Icon = fact.icon;
               return (
@@ -164,8 +161,14 @@ export default function About() {
             className="group mt-10 flex flex-col gap-5 rounded-md border border-border bg-card/40 p-5 transition-colors hover:border-primary/60 sm:flex-row sm:items-center sm:justify-between"
           >
             <div className="flex items-start gap-4">
-              <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-sm border border-border bg-background">
-                <Crosshair className="h-4 w-4 text-primary" strokeWidth={1.5} />
+              <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-sm border border-border bg-white">
+                <img
+                  src={siteConfig.assets.phantomIcon}
+                  alt=""
+                  width={26}
+                  height={33}
+                  className="h-7 w-auto object-contain"
+                />
               </div>
               <div>
                 <p className="font-mono text-[10px] uppercase tracking-[0.14em] text-primary">

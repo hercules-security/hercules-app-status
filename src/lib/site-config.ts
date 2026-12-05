@@ -6,6 +6,7 @@ export const siteConfig = {
   assets: {
     logoMark: "/assets/branding/hercules-mark.svg",
     heroVisual: "/assets/product/hercules-dashboard.png",
+    phantomIcon: "/assets/branding/phantom-icon.png",
   },
 } as const;
 
